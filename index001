@@ -1,1 +1,233 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101513">
+  <meta name="description" content="Navrhujem a vytváram webstránky na mieru. Bez zbytočných kompromisov a limitov predpripravených šablón.">
+  <title>Web na mieru — Matus</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
 
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #101513;
+      color: #f5f4ef;
+    }
+
+    .hero {
+      position: relative;
+      display: flex;
+      min-height: 100vh;
+      min-height: 100svh;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      isolation: isolate;
+      padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1.25rem, 8vw, 8rem);
+      background: #18201d url("https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=2400&q=85") center 54% / cover no-repeat;
+    }
+
+    .hero::before,
+    .hero::after {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      content: "";
+    }
+
+    .hero::before {
+      background: linear-gradient(90deg, rgb(9 15 13 / 86%) 0%, rgb(9 15 13 / 68%) 48%, rgb(9 15 13 / 22%) 100%);
+    }
+
+    .hero::after {
+      background: linear-gradient(0deg, rgb(9 15 13 / 62%) 0%, transparent 36%, rgb(9 15 13 / 20%) 100%);
+    }
+
+    .hero__top,
+    .hero__bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .brand {
+      color: inherit;
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .availability,
+    .hero__index {
+      color: rgb(245 244 239 / 72%);
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: .65rem;
+    }
+
+    .availability::before {
+      width: .45rem;
+      height: .45rem;
+      border-radius: 50%;
+      background: #c8d7a1;
+      box-shadow: 0 0 1rem rgb(200 215 161 / 75%);
+      content: "";
+    }
+
+    .hero__content {
+      width: min(100%, 57rem);
+      padding: 5rem 0;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      margin: 0 0 1.5rem;
+      color: #d3d9bb;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 2rem;
+      height: 1px;
+      background: currentColor;
+      content: "";
+    }
+
+    h1 {
+      max-width: 13ch;
+      margin: 0;
+      font-size: clamp(2.8rem, 7.5vw, 6.7rem);
+      font-weight: 550;
+      letter-spacing: -.065em;
+      line-height: .98;
+      text-wrap: balance;
+    }
+
+    .hero__copy {
+      max-width: 39rem;
+      margin: 2rem 0 0;
+      color: rgb(245 244 239 / 78%);
+      font-size: clamp(1rem, 1.35vw, 1.15rem);
+      line-height: 1.75;
+      text-wrap: pretty;
+    }
+
+    .hero__copy p { margin: 0 0 .85rem; }
+    .hero__copy p:last-child { margin-bottom: 0; }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .85rem;
+      margin-top: 2.25rem;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 3.5rem;
+      align-items: center;
+      justify-content: center;
+      gap: .8rem;
+      padding: .85rem 1.3rem;
+      border: 1px solid rgb(245 244 239 / 48%);
+      border-radius: 2px;
+      color: #f5f4ef;
+      font-size: .85rem;
+      font-weight: 650;
+      text-decoration: none;
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+    }
+
+    .button--primary {
+      border-color: #d3d9bb;
+      background: #d3d9bb;
+      color: #18201d;
+    }
+
+    .button:hover { border-color: #f5f4ef; background: rgb(245 244 239 / 12%); }
+    .button--primary:hover { border-color: #e4e8d5; background: #e4e8d5; color: #18201d; }
+    .button:focus-visible, .brand:focus-visible { outline: 2px solid #d3d9bb; outline-offset: 4px; }
+
+    .button__arrow { font-size: 1.05rem; transition: transform 180ms ease; }
+    .button:hover .button__arrow { transform: translateX(3px); }
+
+    .hero__index { margin: 0; }
+
+    @media (max-width: 600px) {
+      .hero {
+        min-height: 100svh;
+        padding: 1.5rem 1.25rem;
+        background-position: 58% center;
+      }
+
+      .hero::before { background: rgb(9 15 13 / 67%); }
+      .hero__top { align-items: flex-start; }
+      .availability { max-width: 10rem; text-align: right; line-height: 1.5; }
+      .hero__content { padding: 4rem 0; }
+      h1 { font-size: clamp(2.65rem, 12vw, 4.5rem); }
+      .hero__copy { margin-top: 1.5rem; font-size: 1rem; }
+      .hero__bottom { align-items: flex-end; }
+      .hero__index { font-size: .6rem; }
+      .button { min-height: 3.25rem; padding-inline: 1rem; font-size: .8rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <header class="hero__top">
+        <a class="brand" href="#top" aria-label="Matus, úvodná stránka">Matus<span aria-hidden="true">.</span></a>
+        <span class="availability">Tvorím weby na mieru</span>
+      </header>
+
+      <div class="hero__content" id="top">
+        <p class="eyebrow">Weby bez kompromisov</p>
+        <h1 id="hero-title">WEB, KTORÝ SA PRISPÔSOBÍ VAŠIM POTREBÁM.</h1>
+        <div class="hero__copy">
+          <p>Nie každý web sa dá vytvoriť pomocou šablóny. A nie každý nápad sa zmestí do možností webového editora.</p>
+          <p>Navrhujem a vytváram webstránky na mieru. Od jednoduchých prezentačných stránok až po originálne dizajnové riešenia s vlastnými funkciami, animáciami a interaktívnymi prvkami.</p>
+          <p>Bez zbytočných kompromisov. Bez limitov predpripravených šablón.</p>
+        </div>
+        <nav class="hero__actions" aria-label="Ďalšie kroky">
+          <a class="button button--primary" href="#ukazky">Pozrieť ukážky <span class="button__arrow" aria-hidden="true">↗</span></a>
+          <a class="button" href="#kontakt">Nezáväzne ma kontaktovať <span class="button__arrow" aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+
+      <footer class="hero__bottom">
+        <span class="hero__index">Dizajn &amp; vývoj na mieru</span>
+        <span class="hero__index" aria-hidden="true">01 — 01</span>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
